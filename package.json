@@ -1,0 +1,24 @@
+{
+  "name": "undo-redo-spikes",
+  "version": "0.0.1",
+  "type": "module",
+  "packageManager": "nub@0.7.2",
+  "devEngines": {
+    "packageManager": {
+      "name": "nub",
+      "version": "^0.7.2",
+      "onFail": "ignore"
+    }
+  },
+  "scripts": {
+    "start": "nub index.ts"
+  },
+  "devDependencies": {
+    "@nubjs/types": ">=0.4.13 <=0.7.2",
+    "@types/node": "^26",
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "fast-json-patch": "^3.1.2"
+  }
+}

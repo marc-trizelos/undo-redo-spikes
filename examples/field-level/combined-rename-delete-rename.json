@@ -1,0 +1,70 @@
+{
+  "forward": [
+    {
+      "op": "replace",
+      "path": "/FlowItem:I1/label",
+      "value": "Begin"
+    },
+    {
+      "op": "remove",
+      "path": "/FlowItem:I2"
+    },
+    {
+      "op": "replace",
+      "path": "/FlowItem:I1/next/0",
+      "value": "I3"
+    },
+    {
+      "op": "remove",
+      "path": "/Flow:F/itemIds/2"
+    },
+    {
+      "op": "replace",
+      "path": "/Flow:F/itemIds/1",
+      "value": "I3"
+    },
+    {
+      "op": "replace",
+      "path": "/FlowItem:I1/label",
+      "value": "Go"
+    }
+  ],
+  "backward": [
+    {
+      "op": "replace",
+      "path": "/FlowItem:I1/label",
+      "value": "Begin"
+    },
+    {
+      "op": "replace",
+      "path": "/FlowItem:I1/next/0",
+      "value": "I2"
+    },
+    {
+      "op": "replace",
+      "path": "/Flow:F/itemIds/1",
+      "value": "I2"
+    },
+    {
+      "op": "add",
+      "path": "/Flow:F/itemIds/2",
+      "value": "I3"
+    },
+    {
+      "op": "add",
+      "path": "/FlowItem:I2",
+      "value": {
+        "_id": "I2",
+        "label": "Scan",
+        "next": [
+          "I3"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/FlowItem:I1/label",
+      "value": "Start"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "Flow:F": {
+    "before": {
+      "_id": "F",
+      "name": "Picking",
+      "itemIds": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    "after": {
+      "_id": "F",
+      "name": "Picking",
+      "itemIds": [
+        "I1",
+        "I3"
+      ]
+    }
+  },
+  "FlowItem:I1": {
+    "before": {
+      "_id": "I1",
+      "label": "Start",
+      "next": [
+        "I2"
+      ]
+    },
+    "after": {
+      "_id": "I1",
+      "label": "Start",
+      "next": [
+        "I3"
+      ]
+    }
+  },
+  "FlowItem:I2": {
+    "before": {
+      "_id": "I2",
+      "label": "Scan",
+      "next": [
+        "I3"
+      ]
+    },
+    "after": null
+  }
+}

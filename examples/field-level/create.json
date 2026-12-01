@@ -1,0 +1,19 @@
+{
+  "forward": [
+    {
+      "op": "add",
+      "path": "/FlowItem:I4",
+      "value": {
+        "_id": "I4",
+        "label": "Print",
+        "next": []
+      }
+    }
+  ],
+  "backward": [
+    {
+      "op": "remove",
+      "path": "/FlowItem:I4"
+    }
+  ]
+}

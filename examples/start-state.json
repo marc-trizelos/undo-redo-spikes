@@ -1,0 +1,30 @@
+{
+  "Flow:F": {
+    "_id": "F",
+    "name": "Picking",
+    "itemIds": [
+      "I1",
+      "I2",
+      "I3"
+    ]
+  },
+  "FlowItem:I1": {
+    "_id": "I1",
+    "label": "Start",
+    "next": [
+      "I2"
+    ]
+  },
+  "FlowItem:I2": {
+    "_id": "I2",
+    "label": "Scan",
+    "next": [
+      "I3"
+    ]
+  },
+  "FlowItem:I3": {
+    "_id": "I3",
+    "label": "End",
+    "next": []
+  }
+}

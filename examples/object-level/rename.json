@@ -1,0 +1,18 @@
+{
+  "FlowItem:I1": {
+    "before": {
+      "_id": "I1",
+      "label": "Start",
+      "next": [
+        "I2"
+      ]
+    },
+    "after": {
+      "_id": "I1",
+      "label": "Begin",
+      "next": [
+        "I2"
+      ]
+    }
+  }
+}
