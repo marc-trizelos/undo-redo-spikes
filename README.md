@@ -20,6 +20,13 @@ All start from [start-state.json](examples/start-state.json): a flow `F` with it
 | Delete `I2` — also changes the flow's `itemIds` and `I1.next` | [delete](examples/field-level/delete-across-three-documents.json) | [delete](examples/object-level/delete-across-three-documents.json) |
 | Rename, delete, rename combined into one diff | [combined](examples/field-level/combined-rename-delete-rename.json) | [combined](examples/object-level/combined-rename-delete-rename.json) |
 
+## Real data
+
+[`real-data/`](real-data/actions.ts) runs both engines on a real 57-node draft workflow: delete a screen,
+add a screen, rename a screen's input field. The dump is customer data and not in git; create your own with
+udo-tools `dump-flow-items.ts --flow=<draft id> --out=real-data/data/flow-items.json`. Sizes and findings:
+[RESEARCH.md → Real data](RESEARCH.md#real-data).
+
 ## Run
 
 ```sh
@@ -27,4 +34,6 @@ nub install
 nub scenarios.test.ts   # shared tests, both engines
 nub probe.ts            # where the two differ
 nub examples.ts         # regenerate examples/
+nub real-data/real-data.test.ts   # needs real-data/data/flow-items.json
+nub real-data/examples.ts         # writes real-data/data/examples/, prints sizes
 ```

@@ -107,3 +107,40 @@ Findings:
 - Object-level: smaller, ~40 lines, no dependency, compacts on combine. Field-level: keeps unrelated fields,
   but arrays need id-matching (jsondiffpatch `objectHash`) or whole-array replacement.
 
+## Real data
+
+`real-data/` runs the same two engines on a real 57-node draft workflow, dumped from a local stack with
+udo-tools `dump-flow-items.ts` into `real-data/data/` (customer data, git-ignored — dump your own to run it).
+The actions simulate what the builder writes:
+
+- **Delete screen #10** — the node is removed and every node with a transition to it is rewritten without
+  those transitions (here `Start` #1: one, `DataRead` #2: three of four). Readers of its data keep their link.
+- **Add a screen** — one new `StandardFlowScreen` document, next free `code`, `title: ''`.
+- **Rename an input** — the `placeholder` of a `DefaultInput` inside screen #3's `components` slot.
+
+Every touched document also gets a new `modified_at`, as a real update does.
+
+Both engines pass: redo/undo per action, all three combined both ways, and the deleted node coming back with
+its `_id` and every transition to it.
+
+| Diff size (JSON chars; whole draft 47 526) | field-level | object-level |
+|---|---|---|
+| Delete screen #10 (3 documents) | 2 743 | 6 192 |
+| Add a screen | 672 | 582 |
+| Rename an input | 484 | 7 406 |
+
+Findings:
+- **On real documents object-level is the bigger one** — a screen with its children is several kB, and the
+  rename stores it twice for one changed string (15×). The synthetic result (object-level smaller) was an
+  artefact of tiny fixtures.
+- **Server metadata ends up in the diff.** `modified_at` is replaced on every write, so an Undo would set it
+  back to the old timestamp. `created`/`modified`/`created_at`/`modified_at` must be left out of the diff and
+  stamped on apply.
+- **Field-level paths are positional all the way down**: `/FlowItem:…/props/1/value/1/props/0/value`.
+  `props` is a list of `{ property, value }` and children a list with `_id`s, so the path depends on order.
+  Under one linear history that is safe; a path by `property` / child `_id` would read better and survive a
+  reorder.
+- **A delete rewrites its sources' transition arrays** — field-level stores it as index removals
+  (`configTransitions/3`, `/2`, `/1`, highest first), object-level as both sources' whole documents.
+- Some nodes store `configTransitions: null`, not `[]`.
+
