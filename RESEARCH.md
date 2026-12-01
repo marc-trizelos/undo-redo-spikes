@@ -142,5 +142,6 @@ Findings:
   reorder.
 - **A delete rewrites its sources' transition arrays** — field-level stores it as index removals
   (`configTransitions/3`, `/2`, `/1`, highest first), object-level as both sources' whole documents.
-- Some nodes store `configTransitions: null`, not `[]`.
+- `configTransitions: null` is a valid "no transitions" — anything that rewrites transitions (the delete
+  simulation here, a backend delete) must treat it like `[]`.
 
